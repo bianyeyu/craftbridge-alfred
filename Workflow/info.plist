@@ -1,0 +1,505 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>bundleid</key>
+	<string>com.dustandlight.craftbridge</string>
+	<key>category</key>
+	<string>Productivity</string>
+	<key>connections</key>
+	<dict>
+		<key>SF_SEARCH</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>ACT_PERFORM</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
+		<key>KW_TODAY</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>ACT_PERFORM</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
+		<key>KW_NEW</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>ACT_NEW</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
+		<key>ACT_PERFORM</key>
+		<array/>
+		<key>ACT_NEW</key>
+		<array/>
+	</dict>
+	<key>createdby</key>
+	<string>Dust and Light</string>
+	<key>description</key>
+	<string>Search Craft and open daily notes from Alfred.</string>
+	<key>disabled</key>
+	<false/>
+	<key>name</key>
+	<string>CraftBridge</string>
+	<key>objects</key>
+	<array>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>alfredfiltersresults</key>
+				<false/>
+				<key>argumenttreatemptyqueryasnil</key>
+				<true/>
+				<key>argumenttrimmode</key>
+				<integer>0</integer>
+				<key>argumenttype</key>
+				<integer>0</integer>
+				<key>escaping</key>
+				<integer>0</integer>
+				<key>keyword</key>
+				<string>cr</string>
+				<key>queuedelaycustom</key>
+				<integer>3</integer>
+				<key>queuedelayimmediatelyinitially</key>
+				<true/>
+				<key>queuedelaymode</key>
+				<integer>0</integer>
+				<key>queuemode</key>
+				<integer>2</integer>
+				<key>runningsubtext</key>
+				<string>Searching Craft...</string>
+				<key>script</key>
+				<string>export CRAFTBRIDGE_API_URL="${api_url:-}"
+export CRAFTBRIDGE_API_KEY="${api_key:-}"
+export CRAFTBRIDGE_AUTH_HEADER="${auth_header:-Authorization}"
+export CRAFTBRIDGE_AUTH_PREFIX="${auth_prefix:-Bearer }"
+export CRAFTBRIDGE_SPACE_ID="${space_id:-}"
+export CRAFTBRIDGE_DEFAULT_FOLDER_ID="${default_folder_id:-}"
+export CRAFTBRIDGE_PROVIDER="${provider:-auto}"
+export CRAFTBRIDGE_LOCAL_INDEX_DIR="${local_index_dir:-}"
+export CRAFTBRIDGE_MAX_RESULTS="${max_results:-20}"
+./craftbridge alfred-search "$1"</string>
+				<key>scriptargtype</key>
+				<integer>1</integer>
+				<key>scriptfile</key>
+				<string></string>
+				<key>subtext</key>
+				<string>Search Craft documents and blocks</string>
+				<key>title</key>
+				<string>Search Craft</string>
+				<key>type</key>
+				<integer>11</integer>
+				<key>withspace</key>
+				<true/>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.input.scriptfilter</string>
+			<key>uid</key>
+			<string>SF_SEARCH</string>
+			<key>version</key>
+			<integer>3</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>argumenttype</key>
+				<integer>1</integer>
+				<key>keyword</key>
+				<string>cn</string>
+				<key>subtext</key>
+				<string>Create a new Craft document</string>
+				<key>text</key>
+				<string>Create Craft document</string>
+				<key>withspace</key>
+				<true/>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.input.keyword</string>
+			<key>uid</key>
+			<string>KW_NEW</string>
+			<key>version</key>
+			<integer>1</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>alfredfiltersresults</key>
+				<false/>
+				<key>argumenttreatemptyqueryasnil</key>
+				<true/>
+				<key>argumenttrimmode</key>
+				<integer>0</integer>
+				<key>argumenttype</key>
+				<integer>2</integer>
+				<key>escaping</key>
+				<integer>0</integer>
+				<key>keyword</key>
+				<string>ct</string>
+				<key>queuedelaycustom</key>
+				<integer>3</integer>
+				<key>queuedelayimmediatelyinitially</key>
+				<true/>
+				<key>queuedelaymode</key>
+				<integer>0</integer>
+				<key>queuemode</key>
+				<integer>2</integer>
+				<key>runningsubtext</key>
+				<string>Loading Craft Daily Note preview...</string>
+				<key>script</key>
+				<string>export CRAFTBRIDGE_SPACE_ID="${space_id:-}"
+export CRAFTBRIDGE_LOCAL_INDEX_DIR="${local_index_dir:-}"
+export CRAFTBRIDGE_MAX_RESULTS="${max_results:-20}"
+./craftbridge alfred-today</string>
+				<key>scriptargtype</key>
+				<integer>1</integer>
+				<key>scriptfile</key>
+				<string></string>
+				<key>subtext</key>
+				<string>Preview today tasks; Enter opens Craft</string>
+				<key>title</key>
+				<string>Preview today's Craft Daily Note</string>
+				<key>type</key>
+				<integer>11</integer>
+				<key>withspace</key>
+				<false/>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.input.scriptfilter</string>
+			<key>uid</key>
+			<string>KW_TODAY</string>
+			<key>version</key>
+			<integer>3</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>concurrently</key>
+				<false/>
+				<key>escaping</key>
+				<integer>0</integer>
+				<key>script</key>
+				<string>./craftbridge perform "$1"</string>
+				<key>scriptargtype</key>
+				<integer>1</integer>
+				<key>scriptfile</key>
+				<string></string>
+				<key>type</key>
+				<integer>5</integer>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.action.script</string>
+			<key>uid</key>
+			<string>ACT_PERFORM</string>
+			<key>version</key>
+			<integer>2</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>concurrently</key>
+				<false/>
+				<key>escaping</key>
+				<integer>0</integer>
+				<key>script</key>
+				<string>export CRAFTBRIDGE_SPACE_ID="${space_id:-}"
+export CRAFTBRIDGE_LOCAL_INDEX_DIR="${local_index_dir:-}"
+export CRAFTBRIDGE_DEFAULT_FOLDER_ID="${default_folder_id:-}"
+url=$(./craftbridge url new "$1") || exit 1
+./craftbridge perform "$url"</string>
+				<key>scriptargtype</key>
+				<integer>1</integer>
+				<key>scriptfile</key>
+				<string></string>
+				<key>type</key>
+				<integer>5</integer>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.action.script</string>
+			<key>uid</key>
+			<string>ACT_NEW</string>
+			<key>version</key>
+			<integer>2</integer>
+		</dict>
+	</array>
+	<key>readme</key>
+	<string>CraftBridge: use cr to search Craft, ct to preview today, and cn to create a Craft document.</string>
+	<key>uidata</key>
+	<dict>
+		<key>SF_SEARCH</key>
+		<dict>
+			<key>xpos</key>
+			<integer>240</integer>
+			<key>ypos</key>
+			<integer>80</integer>
+		</dict>
+		<key>ACT_PERFORM</key>
+		<dict>
+			<key>xpos</key>
+			<integer>620</integer>
+			<key>ypos</key>
+			<integer>80</integer>
+		</dict>
+		<key>KW_TODAY</key>
+		<dict>
+			<key>xpos</key>
+			<integer>240</integer>
+			<key>ypos</key>
+			<integer>190</integer>
+		</dict>
+		<key>KW_NEW</key>
+		<dict>
+			<key>xpos</key>
+			<integer>240</integer>
+			<key>ypos</key>
+			<integer>300</integer>
+		</dict>
+		<key>ACT_NEW</key>
+		<dict>
+			<key>xpos</key>
+			<integer>620</integer>
+			<key>ypos</key>
+			<integer>300</integer>
+		</dict>
+	</dict>
+	<key>userconfigurationconfig</key>
+	<array>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>default</key>
+				<string>auto</string>
+				<key>placeholder</key>
+				<string>auto, api, or local</string>
+				<key>required</key>
+				<false/>
+				<key>trim</key>
+				<true/>
+			</dict>
+			<key>description</key>
+			<string>auto uses Craft API when configured, otherwise the local read-only SearchIndex fallback.</string>
+			<key>label</key>
+			<string>Provider</string>
+			<key>type</key>
+			<string>textfield</string>
+			<key>variable</key>
+			<string>provider</string>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>default</key>
+				<string></string>
+				<key>placeholder</key>
+				<string>https://connect.craft.do/.../api/v1</string>
+				<key>required</key>
+				<false/>
+				<key>trim</key>
+				<true/>
+			</dict>
+			<key>description</key>
+			<string>Optional Craft API base URL. Leave blank to use the local index fallback.</string>
+			<key>label</key>
+			<string>Craft API URL</string>
+			<key>type</key>
+			<string>textfield</string>
+			<key>variable</key>
+			<string>api_url</string>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>default</key>
+				<string></string>
+				<key>placeholder</key>
+				<string>Private API key if your Craft connection requires one</string>
+				<key>required</key>
+				<false/>
+				<key>trim</key>
+				<true/>
+			</dict>
+			<key>description</key>
+			<string>Optional. Not exported with the workflow.</string>
+			<key>label</key>
+			<string>API Key</string>
+			<key>type</key>
+			<string>password</string>
+			<key>variable</key>
+			<string>api_key</string>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>default</key>
+				<string>Authorization</string>
+				<key>placeholder</key>
+				<string>Authorization</string>
+				<key>required</key>
+				<false/>
+				<key>trim</key>
+				<true/>
+			</dict>
+			<key>description</key>
+			<string>Header used for API Key. Change if your Craft API connection expects another header.</string>
+			<key>label</key>
+			<string>Auth Header</string>
+			<key>type</key>
+			<string>textfield</string>
+			<key>variable</key>
+			<string>auth_header</string>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>default</key>
+				<string>Bearer </string>
+				<key>placeholder</key>
+				<string>Bearer </string>
+				<key>required</key>
+				<false/>
+				<key>trim</key>
+				<false/>
+			</dict>
+			<key>description</key>
+			<string>Prefix applied before API Key. Set blank if the key is the whole value.</string>
+			<key>label</key>
+			<string>Auth Prefix</string>
+			<key>type</key>
+			<string>textfield</string>
+			<key>variable</key>
+			<string>auth_prefix</string>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>default</key>
+				<string></string>
+				<key>placeholder</key>
+				<string>Optional override; auto-inferred from local index when blank</string>
+				<key>required</key>
+				<false/>
+				<key>trim</key>
+				<true/>
+			</dict>
+			<key>description</key>
+			<string>Optional. CraftBridge auto-infers the largest local Craft space when blank.</string>
+			<key>label</key>
+			<string>Space ID</string>
+			<key>type</key>
+			<string>textfield</string>
+			<key>variable</key>
+			<string>space_id</string>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>default</key>
+				<string></string>
+				<key>placeholder</key>
+				<string>Folder ID for cn</string>
+				<key>required</key>
+				<false/>
+				<key>trim</key>
+				<true/>
+			</dict>
+			<key>description</key>
+			<string>Optional default folder for cn.</string>
+			<key>label</key>
+			<string>Default Folder ID</string>
+			<key>type</key>
+			<string>textfield</string>
+			<key>variable</key>
+			<string>default_folder_id</string>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>default</key>
+				<string></string>
+				<key>placeholder</key>
+				<string>Optional custom Craft SearchIndex directory</string>
+				<key>required</key>
+				<false/>
+				<key>trim</key>
+				<true/>
+			</dict>
+			<key>description</key>
+			<string>Leave blank for the standard Craft macOS container path.</string>
+			<key>label</key>
+			<string>Local Index Dir</string>
+			<key>type</key>
+			<string>textfield</string>
+			<key>variable</key>
+			<string>local_index_dir</string>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>default</key>
+				<string>20</string>
+				<key>placeholder</key>
+				<string>20</string>
+				<key>required</key>
+				<false/>
+				<key>trim</key>
+				<true/>
+			</dict>
+			<key>description</key>
+			<string>Maximum Alfred search results, capped at 40.</string>
+			<key>label</key>
+			<string>Max Results</string>
+			<key>type</key>
+			<string>textfield</string>
+			<key>variable</key>
+			<string>max_results</string>
+		</dict>
+	</array>
+	<key>variables</key>
+	<dict>
+		<key>api_key</key>
+		<string></string>
+		<key>api_url</key>
+		<string></string>
+		<key>auth_header</key>
+		<string>Authorization</string>
+		<key>auth_prefix</key>
+		<string>Bearer </string>
+		<key>default_folder_id</key>
+		<string></string>
+		<key>local_index_dir</key>
+		<string></string>
+		<key>max_results</key>
+		<string>20</string>
+		<key>provider</key>
+		<string>auto</string>
+		<key>space_id</key>
+		<string></string>
+	</dict>
+	<key>variablesdontexport</key>
+	<array>
+		<string>api_key</string>
+	</array>
+	<key>version</key>
+	<string>0.1.0</string>
+	<key>webaddress</key>
+	<string>https://github.com/bianyeyu/craftbridge-alfred</string>
+</dict>
+</plist>
